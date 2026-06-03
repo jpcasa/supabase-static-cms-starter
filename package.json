@@ -1,0 +1,30 @@
+{
+  "name": "supabase-static-cms-starter",
+  "version": "0.1.0",
+  "description": "Astro static CMS starter with Supabase content tables, RLS, explicit Data API grants, and fallback content.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "npm run build && node scripts/check-dist.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.2",
+    "astro": "^6.3.8",
+    "marked": "^18.0.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "astro",
+    "supabase",
+    "static-site",
+    "cms",
+    "rls"
+  ],
+  "author": "Juan Pablo Casabianca",
+  "license": "MIT"
+}

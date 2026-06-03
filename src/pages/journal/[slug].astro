@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getJournalPostBySlug, getPublishedJournalPosts } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedJournalPosts();
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const post = await getJournalPostBySlug(Astro.params.slug || "");
+if (!post) return Astro.redirect("/journal");
+---
+
+<BaseLayout title={`${post.title} - Supabase Static CMS Starter`} description={post.excerpt}>
+  <article class="prose">
+    <p class="meta">{post.topic} · {post.read_time_minutes} min</p>
+    <h1>{post.title}</h1>
+    <p>{post.excerpt}</p>
+    <div set:html={post.bodyHtml} />
+  </article>
+</BaseLayout>
